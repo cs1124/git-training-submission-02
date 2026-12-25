@@ -99,7 +99,8 @@ public class ReservationController {
 		
 		// 宿泊料金を計算する
 		Integer price = house.getPrice();
-		Integer amount = reservationService.calculateAmount(checkinDate, checkoutDate, price);
+		Integer numberOfPeople = reservationInputForm.getNumberOfPeople();
+		Integer amount = reservationService.calculateAmount(checkinDate, checkoutDate, price, numberOfPeople);
 		ReservationRegisterForm reservationRegisterForm = new ReservationRegisterForm(house.getId(), user.getId(), checkinDate.toString(), checkoutDate.toString(), reservationInputForm.getNumberOfPeople(), amount);
 		String sessionId = stripeService.createStripeSession(house.getName(), reservationRegisterForm, httpServletRequest);
 		

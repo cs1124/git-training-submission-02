@@ -54,9 +54,10 @@ public class ReservationService {
 	}
 	
 	// 宿泊料金を計算する
-	public Integer calculateAmount(LocalDate checkinDate, LocalDate checkoutDate, Integer price) {
+	// 計算に宿泊人数を追加
+	public Integer calculateAmount(LocalDate checkinDate, LocalDate checkoutDate, Integer price, Integer numberOfPeople) {
 		long numberOfNights = ChronoUnit.DAYS.between(checkinDate, checkoutDate);
-		int amount = price * (int)numberOfNights;
+		int amount = price * (int)numberOfNights * numberOfPeople;
 		return amount;
 	}
 
