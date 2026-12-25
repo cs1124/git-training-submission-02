@@ -39,8 +39,4 @@ public class SignupEventListener {
 		
 		javaMailSender.send(mailMessage);
 	}
-	
-	
-	
-	
 }

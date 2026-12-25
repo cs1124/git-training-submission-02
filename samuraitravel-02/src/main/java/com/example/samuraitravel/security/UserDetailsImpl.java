@@ -36,6 +36,12 @@ public class UserDetailsImpl implements UserDetails {
 		return authorities;
 	}
 	
+	// アカウントが期限切れでなければtrueを返す
+	@Override
+	public boolean isAccountNonExpired() {
+		return true;
+	}
+		
 	// ユーザーがロックされていなければtrueを返す
 	@Override
 	public boolean isAccountNonLocked() {

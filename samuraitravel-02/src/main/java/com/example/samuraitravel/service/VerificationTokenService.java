@@ -30,5 +30,4 @@ public class VerificationTokenService {
 		return verificationTokenRepository.findByToken(token);
 	}
 	
-	
 }

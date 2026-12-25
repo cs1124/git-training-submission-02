@@ -6,17 +6,25 @@
 		<title>ログイン</title>
 	</head>
 	<body>
-		<div class="moattravel-wrapper">
+		<div class="samuraitravel-wrapper">
 
 			<!-- ヘッダー -->
 			<div th:replace="~{fragment :: header}"></div>
 
 			<main>
-				<div class="container pt-4 pb-5 moattravel-container">
+				<div class="container pt-4 pb-5 samuraitravel-container">
 					<div class="row justify-content-center">
 						<div class="col-xl-3 col-lg-4 col-md-5 col-sm-7">
 							<h1 class="mb-4 text-center">ログイン</h1>
-							
+
+							<div class="row mb-1">
+								<p class="text-danger">
+									動作確認用アカウント<br>
+									メールアドレス：taro.samurai@example.com<br>
+									パスワード：password
+								</p>
+							</div>	
+
 							<div th:if="${param.error}" class="alert alert-danger">
 								メールアドレスまたはパスワードが正しくありません。
 							</div>
@@ -30,7 +38,7 @@
 								</div>
 
 								<div class="form-group d-flex justify-content-center my-4">
-									<button type="submit" class="btn text-white shadow-sm w-100 moattravel-btn">ログイン</button>
+									<button type="submit" class="btn text-white shadow-sm w-100 samuraitravel-btn">ログイン</button>
 								</div>
 							</form>
 

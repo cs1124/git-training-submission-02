@@ -8,13 +8,13 @@
 		<title>民宿詳細</title>
 	</head>
 	<body>
-		<div class="moattravel-wrapper">
+		<div class="samuraitravel-wrapper">
 
 			<!-- ヘッダー -->
 			<div th:replace="~{fragment :: header}"></div>
 
 			<main>
-				<div class="container pt-4 pb-5 moattravel-container">
+				<div class="container pt-4 pb-5 samuraitravel-container">
 					<div class="row justify-content-center">
 						<div class="col-xxl-9 col-xl-10 col-lg-11">
 							<nav class="mb-4" style="--bs-breadcrumb-divider: '>';" aria-label="breadcrumb">
@@ -53,7 +53,7 @@
 												<span class="fw-bold">説明</span>
 											</div>
 											<div class="col">
-												<span class="moattravel-pre-wrap" th:text="${house.getDescription()}"></span>
+												<span class="samuraitravel-pre-wrap" th:text="${house.getDescription()}"></span>
 											</div>
 										</div>
 
@@ -108,7 +108,7 @@
 										<div class="card">
 											<div class="card-body">
 												<p class="card-text">予約するには<a th:href="@{/login}">ログイン</a>が必要です。</p> 
-												<button type="submit" class="btn text-white shadow-sm w-100 moattravel-btn" disabled>予約する</button>
+												<button type="submit" class="btn text-white shadow-sm w-100 samuraitravel-btn" disabled>予約する</button>
 											</div>
 										</div>
 									</div>
@@ -130,7 +130,7 @@
 													</div>
 
 													<div class="form-group">
-														<button type="submit" class="btn text-white shadow-sm w-100 moattravel-btn">予約する</button>
+														<button type="submit" class="btn text-white shadow-sm w-100 samuraitravel-btn">予約する</button>
 													</div>
 												</form>
 											</div>

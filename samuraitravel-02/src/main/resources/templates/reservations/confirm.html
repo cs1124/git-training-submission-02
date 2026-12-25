@@ -6,13 +6,13 @@
 		<title>予約内容確認</title>
 	</head>
 	<body>
-		<div class="moattravel-wrapper">
+		<div class="samuraitravel-wrapper">
 
 			<!-- ヘッダー -->
 			<div th:replace="~{fragment :: header}"></div>
 
 			<main>
-				<div class="container pt-4 pb-5 moattravel-container">
+				<div class="container pt-4 pb-5 samuraitravel-container">
 					<div class="row justify-content-center">
 						<div class="col-xl-4 col-lg-5 col-md-7 col-sm-9">
 							<nav class="mb-4" style="--bs-breadcrumb-divider: '>';" aria-label="breadcrumb">
@@ -25,14 +25,8 @@
 							</nav>
 							<h1 class="mb-4 text-center">予約内容確認</h1>
 
-							<form method="post" th:action="@{/houses/__${house.getId()}__/reservations/create}" th:object="${reservationRegisterForm}">
-								<input type="hidden" th:field="*{houseId}">
-								<input type="hidden" th:field="*{userId}">
-								<input type="hidden" th:field="*{checkinDate}">
-								<input type="hidden" th:field="*{checkoutDate}">
-								<input type="hidden" th:field="*{numberOfPeople}">
-								<input type="hidden" th:field="*{amount}">
-								
+							<div th:object="${reservationRegisterForm}">
+							
 								<div class="container mb-4">
 									<div class="row pb-2 mb-2 border-bottom">
 										<div class="col-6">
@@ -78,9 +72,9 @@
 								</div>
 
 								<div class="d-flex justify-content-center">
-									<button type="submit" class="btn text-white shadow-sm w-100 moattravel-btn">確定する</button>
+									<button id="paymentButton" class="btn text-white shadow-sm w-100 samuraitravel-btn">決済する</button>
 								</div>
-							</form>
+							</div>
 						</div>
 					</div>
 				</div>
@@ -92,5 +86,10 @@
 
 		<!-- script -->
 		<div th:replace="~{fragment :: scripts}"></div>
+		<script src="https://js.stripe.com/v3"></script>
+		<script th:inline="javascript">
+			const sessionId = /*[[${sessionId}]]*/"sessionId";
+		</script>
+		<script th:src="@{/js/stripe.js}"></script>
 	</body>
 </html>
